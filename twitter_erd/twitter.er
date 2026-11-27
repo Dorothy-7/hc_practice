@@ -1,0 +1,14 @@
+[users]
+  *id {label: "bigint, not null"}
+  email {label: "varchar, not null, uniq"}
+  user_name {label: "varchar, null, uniq"}
+  phone_number {label: "varchar, null, uniq"}
+  display_name {label: "varchar, null"}
+  profile {label: "varchar, null"}
+  location {label: "varchar, null"}
+  website {label: "varchar, null"}
+  birthday {label: "date, null"}
+  profile_image_url {label: "varchar, null"}
+  avatar_image_url {label: "varchar, null"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
