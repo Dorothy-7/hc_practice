@@ -20,4 +20,33 @@
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
 
+[likes]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users), uniq(user_id, tweet_id)"}
+  tweet_id {label: "bigint, not null, FK(tweets), uniq(user_id, tweet_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[retweets]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users), uniq(user_id, tweet_id)"}
+  tweet_id {label: "bigint, not null, FK(tweets), uniq(user_id, tweet_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[bookmarks]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users), uniq(user_id, tweet_id)"}
+  tweet_id {label: "bigint, not null, FK(tweets), uniq(user_id, tweet_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
 users 1--* tweets
+users 1--* likes
+tweets 1--* likes
+users 1--* retweets
+users 1--* bookmarks
+tweets 1--* retweets
+tweets 1--* bookmarks
+
+
