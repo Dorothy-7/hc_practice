@@ -41,12 +41,35 @@
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
 
+[follows]
+  *id {label: "bigint, not null"}
+  follower_id {label: "bigint, not null, FK(users), uniq(follower_id, followed_id)"}
+  followed_id {label: "bigint, not null, FK(users), uniq(follower_id, followed_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[direct_messages]
+  *id {label: "bigint, not null"}
+  sender_id {label: "bigint, not null, FK(users)"}
+  receiver_id {label: "bigint, not null, FK(users)"}
+  content {label: "varchar(140), not null"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
 users 1--* tweets
+
 users 1--* likes
 tweets 1--* likes
+
 users 1--* retweets
-users 1--* bookmarks
 tweets 1--* retweets
+users 1--* bookmarks
 tweets 1--* bookmarks
+
+users 1--* follows {label: "follower_id"}
+users 1--* follows {label: "followed_id"}
+
+users 1--* direct_messages {label: "sender_id"}
+users 1--* direct_messages {label: "receiver_id"}
 
 
