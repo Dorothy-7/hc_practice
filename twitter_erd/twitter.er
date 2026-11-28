@@ -56,6 +56,15 @@
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
 
+[notifications]
+  *id {label: "bigint, not null"}
+  receiver_id {label: "bigint, not null, FK(users)"}
+  actor_id {label: "bigint, not null, FK(users)"}
+  action {label: "varchar, not null"}
+  tweet_id {label: "bigint, null, FK(tweets)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
 users 1--* tweets
 
 users 1--* likes
@@ -63,6 +72,7 @@ tweets 1--* likes
 
 users 1--* retweets
 tweets 1--* retweets
+
 users 1--* bookmarks
 tweets 1--* bookmarks
 
@@ -71,5 +81,9 @@ users 1--* follows {label: "followed_id"}
 
 users 1--* direct_messages {label: "sender_id"}
 users 1--* direct_messages {label: "receiver_id"}
+
+users 1--* notifications {label: "receiver_id"}
+users 1--* notifications {label: "actor_id"}
+tweets ?--* notifications
 
 
