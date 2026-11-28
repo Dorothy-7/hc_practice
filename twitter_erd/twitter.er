@@ -52,7 +52,7 @@
   *id {label: "bigint, not null"}
   sender_id {label: "bigint, not null, FK(users)"}
   receiver_id {label: "bigint, not null, FK(users)"}
-  content {label: "varchar(140), not null"}
+  content {label: "text, not null"}
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
 
