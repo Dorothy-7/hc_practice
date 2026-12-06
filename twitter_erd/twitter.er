@@ -1,0 +1,92 @@
+[users]
+  *id {label: "bigint, not null"}
+  email_encrypted {label: "varchar(255), null"}
+  email_hashed {label: "varchar(64), null, uniq"}
+  password_hashed {label: "varchar(255), not null"}
+  username {label: "varchar(15), not null, uniq"}
+  phone_number_encrypted {label: "varchar(255), null"}
+  phone_number_hashed {label: "varchar(64), null, uniq"}
+  display_name {label: "varchar(50), null"}
+  profile {label: "varchar(160), null"}
+  location {label: "varchar(30), null"}
+  website {label: "varchar(100), null"}
+  birthday_encrypted {label: "varchar(255), null"}
+  profile_image_url {label: "varchar(255), null"}
+  avatar_image_url {label: "varchar(255), null"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[tweets]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users)"}
+  content {label: "varchar(140), not null"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[likes]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users), uniq(user_id, tweet_id)"}
+  tweet_id {label: "bigint, not null, FK(tweets), uniq(user_id, tweet_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[retweets]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users), uniq(user_id, tweet_id)"}
+  tweet_id {label: "bigint, not null, FK(tweets), uniq(user_id, tweet_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[bookmarks]
+  *id {label: "bigint, not null"}
+  user_id {label: "bigint, not null, FK(users), uniq(user_id, tweet_id)"}
+  tweet_id {label: "bigint, not null, FK(tweets), uniq(user_id, tweet_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[follows]
+  *id {label: "bigint, not null"}
+  follower_id {label: "bigint, not null, FK(users), uniq(follower_id, followed_id)"}
+  followed_id {label: "bigint, not null, FK(users), uniq(follower_id, followed_id)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[direct_messages]
+  *id {label: "bigint, not null"}
+  sender_id {label: "bigint, not null, FK(users)"}
+  receiver_id {label: "bigint, not null, FK(users)"}
+  content_encrypted {label: "text, not null"}  
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+[notifications]
+  *id {label: "bigint, not null"}
+  receiver_id {label: "bigint, not null, FK(users)"}
+  actor_id {label: "bigint, not null, FK(users)"}
+  notification_type {label: "varchar(20), not null"} 
+  tweet_id {label: "bigint, null, FK(tweets)"}
+  created_at {label: "datetime, not null"}
+  updated_at {label: "datetime, not null"}
+
+users 1--* tweets
+
+users 1--* likes
+tweets 1--* likes
+
+users 1--* retweets
+tweets 1--* retweets
+
+users 1--* bookmarks
+tweets 1--* bookmarks
+
+users 1--* follows {label: "follower_id"}
+users 1--* follows {label: "followed_id"}
+
+users 1--* direct_messages {label: "sender_id"}
+users 1--* direct_messages {label: "receiver_id"}
+
+users 1--* notifications {label: "receiver_id"}
+users 1--* notifications {label: "actor_id"}
+tweets ?--* notifications
+
+
