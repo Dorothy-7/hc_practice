@@ -1,15 +1,18 @@
 [users]
   *id {label: "bigint, not null"}
-  email {label: "varchar, not null, uniq"}
-  user_name {label: "varchar, null, uniq"}
-  phone_number {label: "varchar, null, uniq"}
-  display_name {label: "varchar, null"}
-  profile {label: "varchar, null"}
-  location {label: "varchar, null"}
-  website {label: "varchar, null"}
-  birthday {label: "date, null"}
-  profile_image_url {label: "varchar, null"}
-  avatar_image_url {label: "varchar, null"}
+  email_encrypted {label: "varchar(255), null"}
+  email_hashed {label: "varchar(64), null, uniq"}
+  password_hashed {label: "varchar(255), not null"}
+  username {label: "varchar(15), not null, uniq"}
+  phone_number_encrypted {label: "varchar(255), null"}
+  phone_number_hashed {label: "varchar(64), null, uniq"}
+  display_name {label: "varchar(50), null"}
+  profile {label: "varchar(160), null"}
+  location {label: "varchar(30), null"}
+  website {label: "varchar(100), null"}
+  birthday_encrypted {label: "varchar(255), null"}
+  profile_image_url {label: "varchar(255), null"}
+  avatar_image_url {label: "varchar(255), null"}
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
 
@@ -52,7 +55,7 @@
   *id {label: "bigint, not null"}
   sender_id {label: "bigint, not null, FK(users)"}
   receiver_id {label: "bigint, not null, FK(users)"}
-  content {label: "text, not null"}
+  content_encrypted {label: "text, not null"}  
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
 
@@ -60,7 +63,7 @@
   *id {label: "bigint, not null"}
   receiver_id {label: "bigint, not null, FK(users)"}
   actor_id {label: "bigint, not null, FK(users)"}
-  action {label: "varchar, not null"}
+  notification_type {label: "varchar(20), not null"} 
   tweet_id {label: "bigint, null, FK(tweets)"}
   created_at {label: "datetime, not null"}
   updated_at {label: "datetime, not null"}
