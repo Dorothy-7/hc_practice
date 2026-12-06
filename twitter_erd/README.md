@@ -11,7 +11,7 @@ Twitter のデータモデリング課題です。
 ER図は次のコマンドで生成しています。
  
 ```
-docker run -i ghcr.io/burntsushi/erd:latest < twitter.er >| out.pdf
+docker run -i --platform linux/amd64 ghcr.io/burntsushi/erd:latest < twitter.er >| out.pdf
 ```
  
 ## 全体像
